@@ -1,0 +1,17 @@
+function findMissing(list) {
+  let missing = list[1] - list[0];
+  for(let i = 1; i < list.length - 1; i++)
+    {
+      if(list[i+1] - list[i] < missing)
+        {
+          missing = list[i+1] - list[i];
+        }
+    }
+  for(let i = 0; i < list.length - 1 ; i++)
+    {
+      if(list[i] + missing != list[i+1])
+        {
+          return list[i] + missing;
+        }
+    }
+}
