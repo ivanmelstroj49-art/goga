@@ -1,0 +1,27 @@
+function whatCentury(year)
+{
+   let century = Number(year);
+   century = Math.ceil(year * 0.01);
+   if(century < 20)
+     {
+       return century + "th";
+     }
+  switch(century % 10)
+    {
+      case 1:
+        return century + "st";
+        break;
+      
+      case 2:
+        return century + "nd";
+        break;
+        
+      case 3:
+        return century + "rd";
+        break;
+      
+      default:
+        return century + "th";
+        break;
+    }
+}
