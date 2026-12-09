@@ -1,0 +1,10 @@
+function hasTwoCubeSums(n) {
+  let count = 0;
+  let max = Math.ceil(Math.cbrt(n));
+  for(let i = 0; i < max; i += 1)
+    {
+      let x = Math.cbrt(n - (i*i*i));
+      if(x%1 == 0) count +=1
+    }
+  return count >= 4
+}
