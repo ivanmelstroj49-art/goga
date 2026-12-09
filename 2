@@ -1,0 +1,13 @@
+function ipv4Parser(ip, mask){
+  let IPsp = ip.split(".");
+  let MASKsp = mask.split(".");
+  
+  let ipP = [];
+  let maskP = [];
+  for(let i = 0;i < 4;i++)
+    {
+      ipP[i] = Number(IPsp[i]) & Number(MASKsp[i]);
+      maskP[i] = Number(IPsp[i]) & ~Number(MASKsp[i]);
+    }
+  return [ipP.join('.'), maskP.join('.')];
+}
